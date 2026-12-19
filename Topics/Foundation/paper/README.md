@@ -12,6 +12,7 @@ This paper is a formal reconstruction of familiar arithmetic, not a new mathemat
 - [`references.tex`](references.tex) is the typeset bibliography; [`references.bib`](references.bib) supplies structured metadata.
 - [`scope_89.md`](docs/scope_89.md) and [`scope_89.csv`](docs/scope_89.csv): 89 mathematical topics matched to their real inline LaTeX anchors and PDF pages.
 - [`proof_correspondence.md`](docs/proof_correspondence.md): independent Lean theorem correspondence, assumptions and archival verification status.
+- [`addendum/`](addendum/README.md): **F0-A1**, the addendum of December 2026. It records the correspondence with the continued Lean 4.35.0 tree and later results. This manuscript and its numbering are unchanged.
 - [`MAIN_RESULT_PROOF_CHAINS.md`](docs/MAIN_RESULT_PROOF_CHAINS.md): main theorem dependencies; [`INTEGRATION_89.md`](docs/INTEGRATION_89.md): integration methodology and acceptance checks.
 
 ## Document structure
