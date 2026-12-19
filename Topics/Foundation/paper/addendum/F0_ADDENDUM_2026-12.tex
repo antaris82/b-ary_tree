@@ -21,7 +21,7 @@
 \date{19 December 2026}
 \begin{document}
 \begin{abstract}
-This addendum leaves the manuscript of 15 October 2026 and its frozen Lean 4.28.0 source unchanged. It records two things. First, every declaration cited by that manuscript is still present, with the same elaborated type and the same kernel axioms, in the continued source tree built with Lean 4.35.0. Second, four later formal results in that tree refine statements made in Sections~5, 15 and 17 of the manuscript. No new foundations, number systems or novelty claims are introduced.
+This addendum leaves the manuscript of 15 October 2026 and its frozen Lean 4.28.0 source unchanged. It records two things. First, every declaration cited by that manuscript is still present, with the same elaborated type and the same kernel axioms, in the continued source tree built with Lean 4.35.0. Second, later formal results in that tree refine statements made in Sections~5, 15 and 17 of the manuscript. No new foundations, number systems or novelty claims are introduced.
 \end{abstract}
 \maketitle
 \begin{center}
@@ -39,7 +39,7 @@ The archived release register \texttt{evidence/declaration\_signatures.txt} list
 \begin{enumerate}
 \item All 463 constants exist under the same names. Their pretty-printed elaborated types coincide textually with the archived types, after normalization of whitespace.
 \item A targeted build of the 38 owning modules and a \texttt{\#print axioms} query for all 463 constants succeeded. The axiom sets coincide with the archived record in every case: 203 constants use no axiom, 166 use only \nolinkurl{Quot.sound}, 91 use \nolinkurl{propext} and \nolinkurl{Quot.sound}, and 3 use only \nolinkurl{propext}. \nolinkurl{Classical.choice} and \nolinkurl{sorryAx} do not occur.
-\item Of the 70 mathematical module files of the frozen source, 64 are byte-identical to their continued counterparts. In the other six, the changes are of three kinds:
+\item Of the 72 Lean files of the frozen source, 66 are byte-identical to their continued counterparts; these include the two root import files \nolinkurl{TreeFoundations.lean} and \nolinkurl{TreeAnalysis.lean}. In the other six, the changes are of three kinds:
   \begin{itemize}
   \item two proofs are rewritten as explicit calculation chains during the Lean~4.35.0 migration;
   \item a reducibility attribute is added for Lean~4.35.0;
@@ -65,7 +65,15 @@ If every inhabited, bounded-above predicate on $\RR(K)$ has a least upper bound 
 $S_P$ contains $0$ and is bounded above by $1$; apply the theorem. This one-step consequence is not a separate Lean declaration.
 \end{proof}
 \begin{remark}
-Section~17.3 records that unrestricted least upper bounds imply WLPO (\nolinkurl{TreeR.wlpo_of_unrestrictedLUB}). The corollary yields weak excluded middle for arbitrary propositions; applied to $P=\exists n,\ p(n)=\mathrm{true}$ it gives WLPO again. Arbitrary bounded-set least upper bounds therefore remain unproved, as stated in Section~17.3. Neither direction of an equivalence between unrestricted least upper bounds and weak excluded middle is claimed.
+Section~17.3 records that unrestricted least upper bounds imply WLPO (\nolinkurl{TreeR.wlpo_of_unrestrictedLUB}). The corollary yields weak excluded middle for arbitrary propositions; applied to $P=\exists n,\ p(n)=\mathrm{true}$ it gives WLPO again. Arbitrary bounded-set least upper bounds therefore remain unproved, as stated in Section~17.3. Only the implication of the corollary is established; the converse, from weak excluded middle to unrestricted least upper bounds, is not claimed.
+\end{remark}
+For the same sets, the explicit supremum data of Section~14 (\nolinkurl{TreeR.SupData}: member approximants $s_k\in S$ and rational upper bounds $u_k$ with $u_k\le s_k+\varepsilon_k$) correspond to a stronger principle.
+\begin{theorem}
+$S_P$ admits supremum data (the type of such data is inhabited) if and only if $P\vee\neg P$.
+\end{theorem}
+\decl{\nolinkurl{TreeR.predicateTwoPoint_data_iff}}{\nolinkurl{propext}, \nolinkurl{Quot.sound}}
+\begin{remark}
+For the sets $S_P$, existence of a least upper bound is thus equivalent to weak excluded middle for $P$, whereas existence of explicit supremum approximation data is equivalent to excluded middle for $P$. The two requirements differ by exactly the gap between $\neg P\vee\neg\neg P$ and $P\vee\neg P$. The statement asserts propositional existence of data (\nolinkurl{Nonempty}); it does not supply a decision procedure for arbitrary $P$.
 \end{remark}
 
 \subsection{Decision principles on rays (complements Section~15)}
@@ -77,7 +85,7 @@ Let the alphabet $A$ have decidable equality and two distinct letters. For rays 
 \item $\bigl(\forall r,s,\ r=s\vee r\mathrel{\#}s\bigr)\iff\mathrm{LPO}$.
 \end{enumerate}
 \end{theorem}
-\decl{\nolinkurl{RayDecision.ray_ne_diff_iff_markov}, \nolinkurl{ray_eq_or_ne_iff_wlpo}, \nolinkurl{ray_eq_or_diff_iff_lpo}}{\nolinkurl{Quot.sound}}
+\decl{\nolinkurl{RayDecision.ray_ne_diff_iff_markov}, \nolinkurl{RayDecision.ray_eq_or_ne_iff_wlpo}, \nolinkurl{RayDecision.ray_eq_or_diff_iff_lpo}}{\nolinkurl{Quot.sound}}
 Section~15 calibrates the same three principles for zero tests on $\RR(K)$. The theorem gives the corresponding calibration on the prefix boundary, using the coding of a Boolean sequence as a ray over the two letters.
 
 \subsection{Word-homomorphic tree automorphisms (refines Section~17.4)}
@@ -87,21 +95,21 @@ Let $T$ be a root-preserving incidence automorphism of the word tree over $A$ (\
 \item $T$ is word-homomorphic if and only if there is an alphabet bijection $\sigma$, with explicit inverse, such that $T$ applies $\sigma$ letter by letter.
 \item Every alphabet bijection with explicit inverse is realized in this way by an automorphism of the levelwise family of Section~12.
 \item The bijection $\sigma$ is uniquely determined by $T$; it is the action of $T$ on one-letter words.
-\item For distinct letters $a\ne b$ the subtree-supported involution of Section~12.2 is not word-homomorphic.
+\item If $A$ has decidable equality, then for distinct letters $a\ne b$ the subtree-supported involution of Section~12.2 is not word-homomorphic.
 \end{enumerate}
 \end{theorem}
-\decl{\nolinkurl{RayAutomorphism.TreeAut.isHom_iff_alphabet_permutation}, \nolinkurl{alphabet_permutation_realizes_wordHom}, \nolinkurl{alphabet_permutation_unique}, \nolinkurl{subtreeSwapAut_not_wordHom}}{no axioms}
+\decl{\nolinkurl{RayAutomorphism.TreeAut.isHom_iff_alphabet_permutation}, \nolinkurl{RayAutomorphism.TreeAut.alphabet_permutation_realizes_wordHom}, \nolinkurl{RayAutomorphism.TreeAut.alphabet_permutation_unique}, \nolinkurl{RayAutomorphism.TreeAut.subtreeSwapAut_not_wordHom}}{no axioms}
 This determines exactly the word-homomorphic automorphisms. The structural classification of all root-preserving incidence automorphisms remains open, as stated in Section~17.4.
 
 \subsection{Realized depth counts (refines Section~5.3)}
 For the equal-depth quotient with count map $\mathrm{count}$ (\nolinkurl{DepthQuotient.count}):
 \begin{theorem}
-A count $n$ is realized if and only if $n=0$ or the alphabet is inhabited. Consequently $\mathrm{count}$ is surjective onto $\N$ if and only if the alphabet is inhabited.
+A count $n$ is realized if and only if $n=0$ or the alphabet is nonempty in the propositional sense \nolinkurl{Nonempty}~$A$ (no chosen letter is required). Consequently $\mathrm{count}$ is surjective onto $\N$ if and only if \nolinkurl{Nonempty}~$A$.
 \end{theorem}
-\decl{\nolinkurl{DepthQuotient.count_image_iff_zero_or_alphabet_nonempty}, \nolinkurl{count_surjective_iff_alphabet_nonempty}}{no axioms}
+\decl{\nolinkurl{DepthQuotient.count_image_iff_zero_or_alphabet_nonempty}, \nolinkurl{DepthQuotient.count_surjective_iff_alphabet_nonempty}}{no axioms}
 
 \section{Availability}
-The continued source tree with the declarations above is not yet public. A public, versioned copy will be referenced here when it is released. The correspondence table for the 463 declarations and the axiom-query log are kept with that release.
+{\raggedright The correspondence table for the 463 declarations (\nolinkurl{evidence/F0_DECLARATION_CORRESPONDENCE.tsv}), the file comparison (\nolinkurl{evidence/F0_SOURCE_FILES.tsv}) and the axiom-query logs (\nolinkurl{evidence/AXIOM_PROBE_F0_463.log}, \nolinkurl{evidence/AXIOM_PROBE_LATER_RESULTS.log}) accompany this addendum. The continued source tree itself is not yet public. Until a public, versioned copy is released and referenced here, the later results and the correspondence cannot be rebuilt by an external reader.\par}
 
 \begin{thebibliography}{9}
 \bibitem{F0} J.~Seeck (ed.), \emph{Reconstructing Arithmetic from Finite Words: A Formal Study of Methods and Limits}, manuscript, 15 October 2026. Frozen source and evidence: \url{https://github.com/antaris82/b-ary_tree/tree/402f8eb9f724ab6bcdadc884c2a739bef78705ce/Topics/Foundation/paper}.

@@ -5,6 +5,8 @@
 The addendum records two things:
 
 1. The declaration correspondence with the continued Lean 4.35.0 source tree. All 463 declarations cited by the manuscript are present there with textually identical elaborated types and identical kernel axioms.
-2. Four later kernel-checked results that refine Sections 5.3, 15, 17.3 and 17.4 of the manuscript.
+2. Later kernel-checked results that refine Sections 5.3, 15, 17.3 and 17.4 of the manuscript. These include the contrast for two-point sets between the existence of a least upper bound (equivalent to ¬P ∨ ¬¬P) and the existence of explicit supremum data (equivalent to P ∨ ¬P).
 
-The continued source tree is not yet public; its public release will be referenced in the addendum.
+`evidence/` contains the comparison of the 463 declarations (`F0_DECLARATION_CORRESPONDENCE.tsv`), the file comparison (`F0_SOURCE_FILES.tsv`: 66 of 72 Lean files byte-identical) and the raw `#print axioms` output (`AXIOM_PROBE_F0_463.log`, `AXIOM_PROBE_LATER_RESULTS.log`). The probes ran with Lean 4.35.0 on continued-tree revision `9a30ee4`, whose Lean sources are unchanged in the later revision `fcfa0ab`.
+
+The continued source tree is not yet public, so the later results cannot yet be rebuilt externally. Its public release will be referenced in the addendum.

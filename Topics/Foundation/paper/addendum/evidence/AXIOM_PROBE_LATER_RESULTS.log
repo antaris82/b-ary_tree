@@ -1,0 +1,12 @@
+'RayDecision.ray_ne_diff_iff_markov' depends on axioms: [Quot.sound]
+'RayDecision.ray_eq_or_ne_iff_wlpo' depends on axioms: [Quot.sound]
+'RayDecision.ray_eq_or_diff_iff_lpo' depends on axioms: [Quot.sound]
+'TreeR.predicateTwoPoint_lub_iff' depends on axioms: [propext, Quot.sound]
+'RayAutomorphism.TreeAut.isHom_iff_alphabet_permutation' does not depend on any axioms
+'RayAutomorphism.TreeAut.alphabet_permutation_realizes_wordHom' does not depend on any axioms
+'RayAutomorphism.TreeAut.alphabet_permutation_unique' does not depend on any axioms
+'RayAutomorphism.TreeAut.subtreeSwapAut_not_wordHom' does not depend on any axioms
+'DepthQuotient.positive_count_exists_iff_alphabet_nonempty' does not depend on any axioms
+'DepthQuotient.count_image_iff_zero_or_alphabet_nonempty' does not depend on any axioms
+'DepthQuotient.count_surjective_iff_alphabet_nonempty' does not depend on any axioms
+'TreeR.predicateTwoPoint_data_iff' depends on axioms: [propext, Quot.sound]
