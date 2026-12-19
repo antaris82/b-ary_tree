@@ -17,11 +17,11 @@
 \newcommand{\lean}[1]{\texttt{#1}}
 \makeatletter\g@addto@macro\UrlBreaks{\do\.\do\_\do\-}\makeatother
 \newcommand{\decl}[2]{\par\smallskip{\raggedright\noindent\small\emph{Formal declarations:} #1. \emph{Axioms:} #2.\par}}
-\title[Addendum]{Addendum (December 2026) to \emph{Reconstructing Arithmetic from Finite Words: A Formal Study of Methods and Limits}}
+\title[F0-A1]{F0-A1: Addendum (December 2026) to \emph{Reconstructing Arithmetic from Finite Words: A Formal Study of Methods and Limits}}
 \date{19 December 2026}
 \begin{document}
 \begin{abstract}
-This addendum leaves the manuscript of 15 October 2026 and its frozen Lean 4.28.0 source unchanged. It records two things. First, every declaration cited by that manuscript is still present, with the same elaborated type and the same kernel axioms, in the continued source tree built with Lean 4.35.0. Second, later formal results in that tree refine statements made in Sections~5, 15 and 17 of the manuscript. No new foundations, number systems or novelty claims are introduced.
+This addendum leaves the manuscript of 15 October 2026 and its frozen Lean 4.28.0 source unchanged. It records two things. First, every declaration cited by that manuscript is still present, with the same elaborated type and the same kernel axioms, in the continued source tree built with Lean 4.35.0. Second, later formal results in that tree refine statements made in F0, Sections~5, 15 and 17. No new foundations, number systems or novelty claims are introduced. The original manuscript is cited as F0 and this addendum as F0-A1.
 \end{abstract}
 \maketitle
 \begin{center}
@@ -29,12 +29,12 @@ This addendum leaves the manuscript of 15 October 2026 and its frozen Lean 4.28.
   \href{mailto:jan.seeck1@gmail.com}{\texttt{jan.seeck1@gmail.com}}
 \end{center}
 
-\section{Status of the original manuscript}
+\section{Status of the original manuscript}\label{A1:sec:status}
 The reference text remains the manuscript of 15 October 2026 \cite{F0}, with Lean 4.28.0 source fingerprint
 \begin{center}\footnotesize\texttt{7e12641454b9d2e387eee0c034d02f83}\\\texttt{4836829c2e7d2926da5e8f63554b0b7e}\end{center}
-\noindent Nothing in it is withdrawn or corrected here. Section numbers below refer to that manuscript.
+\noindent Nothing in it is withdrawn or corrected here. References of the form ``F0, Section~$n$'' refer to that manuscript; plain section and theorem numbers refer to this addendum.
 
-\section{Correspondence with the continued source tree}
+\section{Correspondence with the continued source tree}\label{A1:sec:correspondence}
 The archived release register \texttt{evidence/declaration\_signatures.txt} lists 463 declarations cited by the manuscript, with their elaborated types and kernel axioms. These were compared with the continued native source tree (Lean 4.35.0, no external Lake packages).
 \begin{enumerate}
 \item All 463 constants exist under the same names. Their pretty-printed elaborated types coincide textually with the archived types, after normalization of whitespace.
@@ -43,42 +43,42 @@ The archived release register \texttt{evidence/declaration\_signatures.txt} list
   \begin{itemize}
   \item two proofs are rewritten as explicit calculation chains during the Lean~4.35.0 migration;
   \item a reducibility attribute is added for Lean~4.35.0;
-  \item later results are appended, namely those of Section~\ref{sec:new}.
+  \item later results are appended, namely those of Section~\ref{A1:sec:later}.
   \end{itemize}
   No statement of the frozen source was altered.
 \end{enumerate}
 The comparison is textual on elaborated types produced by two Lean versions. It is not a kernel-level equivalence proof between the two toolchains. Its scope is the 463 cited constants.
 
-\section{Later results}\label{sec:new}
-All results below are kernel-checked in the continued tree; each theorem is followed by its Lean declarations and their kernel axioms. Throughout, $K$ is an ordered base field in the sense of the manuscript's interface \nolinkurl{TOField}, and $\RR(K)$ is the modulated Cauchy quotient \nolinkurl{TreeR}~$K$ of Section~13.
+\section{Later results}\label{A1:sec:later}
+All results below are kernel-checked in the continued tree; each theorem is followed by its Lean declarations and their kernel axioms. Throughout, $K$ is an ordered base field in the sense of the manuscript's interface \nolinkurl{TOField}, and $\RR(K)$ is the modulated Cauchy quotient \nolinkurl{TreeR}~$K$ of F0,~Section~13.
 
-\subsection{Two-point suprema (refines Section~17.3)}
+\subsection{Two-point suprema (refines F0,~Section~17.3)}\label{A1:subsec:twopoint}
 For a proposition $P$ let $S_P=\{x\in\RR(K): x=0\ \text{or}\ (x=1\ \text{and}\ P)\}$.
-\begin{theorem}
+\begin{theorem}\label{A1:thm:lub}
 $S_P$ has a least upper bound in $\RR(K)$ if and only if $\neg P\vee\neg\neg P$.
 \end{theorem}
 \decl{\nolinkurl{TreeR.predicateTwoPoint_lub_iff}}{\nolinkurl{propext}, \nolinkurl{Quot.sound}}
-\begin{corollary}
+\begin{corollary}\label{A1:cor:wem}
 If every inhabited, bounded-above predicate on $\RR(K)$ has a least upper bound (\nolinkurl{TreeR.UnrestrictedLUB}~$K$), then $\neg P\vee\neg\neg P$ holds for every proposition $P$.
 \end{corollary}
 \begin{proof}
 $S_P$ contains $0$ and is bounded above by $1$; apply the theorem. This one-step consequence is not a separate Lean declaration.
 \end{proof}
-\begin{remark}
-Section~17.3 records that unrestricted least upper bounds imply WLPO (\nolinkurl{TreeR.wlpo_of_unrestrictedLUB}). The corollary yields weak excluded middle for arbitrary propositions; applied to $P=\exists n,\ p(n)=\mathrm{true}$ it gives WLPO again. Arbitrary bounded-set least upper bounds therefore remain unproved, as stated in Section~17.3. Only the implication of the corollary is established; the converse, from weak excluded middle to unrestricted least upper bounds, is not claimed.
+\begin{remark}\label{A1:rem:wlpo}
+F0,~Section~17.3 records that unrestricted least upper bounds imply WLPO (\nolinkurl{TreeR.wlpo_of_unrestrictedLUB}). The corollary yields weak excluded middle for arbitrary propositions; applied to $P=\exists n,\ p(n)=\mathrm{true}$ it gives WLPO again. Arbitrary bounded-set least upper bounds therefore remain unproved, as stated in F0,~Section~17.3. Only the implication of the corollary is established; the converse, from weak excluded middle to unrestricted least upper bounds, is not claimed.
 \end{remark}
-For the same sets, the explicit supremum data of Section~14 (\nolinkurl{TreeR.SupData}: member approximants $s_k\in S$ and rational upper bounds $u_k$ with $u_k\le s_k+\varepsilon_k$) correspond to a stronger principle.
-\begin{theorem}
+For the same sets, the explicit supremum data of F0,~Section~14 (\nolinkurl{TreeR.SupData}: member approximants $s_k\in S$ and rational upper bounds $u_k$ with $u_k\le s_k+\varepsilon_k$) correspond to a stronger principle.
+\begin{theorem}\label{A1:thm:supdata}
 $S_P$ admits supremum data (the type of such data is inhabited) if and only if $P\vee\neg P$.
 \end{theorem}
 \decl{\nolinkurl{TreeR.predicateTwoPoint_data_iff}}{\nolinkurl{propext}, \nolinkurl{Quot.sound}}
-\begin{remark}
+\begin{remark}\label{A1:rem:supdata}
 For the sets $S_P$, existence of a least upper bound is thus equivalent to weak excluded middle for $P$, whereas existence of explicit supremum approximation data is equivalent to excluded middle for $P$. The two requirements differ by exactly the gap between $\neg P\vee\neg\neg P$ and $P\vee\neg P$. The statement asserts propositional existence of data (\nolinkurl{Nonempty}); it does not supply a decision procedure for arbitrary $P$.
 \end{remark}
 
-\subsection{Decision principles on rays (complements Section~15)}
-Let the alphabet $A$ have decidable equality and two distinct letters. For rays $r,s\in\rays_A$ write $r\mathrel{\#}s$ for $\exists n,\ r(n)\ne s(n)$. MP, WLPO and LPO denote the Boolean-sequence principles of Section~15 (\nolinkurl{TreeR.MarkovPrinciple}, \nolinkurl{TreeR.WLPO}, \nolinkurl{TreeR.LPO}).
-\begin{theorem}
+\subsection{Decision principles on rays (complements F0,~Section~15)}\label{A1:subsec:rays}
+Let the alphabet $A$ have decidable equality and two distinct letters. For rays $r,s\in\rays_A$ write $r\mathrel{\#}s$ for $\exists n,\ r(n)\ne s(n)$. MP, WLPO and LPO denote the Boolean-sequence principles of F0,~Section~15 (\nolinkurl{TreeR.MarkovPrinciple}, \nolinkurl{TreeR.WLPO}, \nolinkurl{TreeR.LPO}).
+\begin{theorem}\label{A1:thm:rays}
 \begin{enumerate}
 \item $\bigl(\forall r,s,\ r\ne s\Rightarrow r\mathrel{\#}s\bigr)\iff\mathrm{MP}$.
 \item $\bigl(\forall r,s,\ r=s\vee r\ne s\bigr)\iff\mathrm{WLPO}$.
@@ -86,29 +86,29 @@ Let the alphabet $A$ have decidable equality and two distinct letters. For rays 
 \end{enumerate}
 \end{theorem}
 \decl{\nolinkurl{RayDecision.ray_ne_diff_iff_markov}, \nolinkurl{RayDecision.ray_eq_or_ne_iff_wlpo}, \nolinkurl{RayDecision.ray_eq_or_diff_iff_lpo}}{\nolinkurl{Quot.sound}}
-Section~15 calibrates the same three principles for zero tests on $\RR(K)$. The theorem gives the corresponding calibration on the prefix boundary, using the coding of a Boolean sequence as a ray over the two letters.
+F0,~Section~15 calibrates the same three principles for zero tests on $\RR(K)$. The theorem gives the corresponding calibration on the prefix boundary, using the coding of a Boolean sequence as a ray over the two letters.
 
-\subsection{Word-homomorphic tree automorphisms (refines Section~17.4)}
+\subsection{Word-homomorphic tree automorphisms (refines F0,~Section~17.4)}\label{A1:subsec:aut}
 Let $T$ be a root-preserving incidence automorphism of the word tree over $A$ (\nolinkurl{RayAutomorphism.TreeAut}). Call $T$ \emph{word-homomorphic} if it maps the empty word to itself and concatenations to concatenations.
-\begin{theorem}
+\begin{theorem}\label{A1:thm:aut}
 \begin{enumerate}
 \item $T$ is word-homomorphic if and only if there is an alphabet bijection $\sigma$, with explicit inverse, such that $T$ applies $\sigma$ letter by letter.
-\item Every alphabet bijection with explicit inverse is realized in this way by an automorphism of the levelwise family of Section~12.
+\item Every alphabet bijection with explicit inverse is realized in this way by an automorphism of the levelwise family of F0,~Section~12.
 \item The bijection $\sigma$ is uniquely determined by $T$; it is the action of $T$ on one-letter words.
-\item If $A$ has decidable equality, then for distinct letters $a\ne b$ the subtree-supported involution of Section~12.2 is not word-homomorphic.
+\item If $A$ has decidable equality, then for distinct letters $a\ne b$ the subtree-supported involution of F0,~Section~12.2 is not word-homomorphic.
 \end{enumerate}
 \end{theorem}
 \decl{\nolinkurl{RayAutomorphism.TreeAut.isHom_iff_alphabet_permutation}, \nolinkurl{RayAutomorphism.TreeAut.alphabet_permutation_realizes_wordHom}, \nolinkurl{RayAutomorphism.TreeAut.alphabet_permutation_unique}, \nolinkurl{RayAutomorphism.TreeAut.subtreeSwapAut_not_wordHom}}{no axioms}
-This determines exactly the word-homomorphic automorphisms. The structural classification of all root-preserving incidence automorphisms remains open, as stated in Section~17.4.
+This determines exactly the word-homomorphic automorphisms. The structural classification of all root-preserving incidence automorphisms remains open, as stated in F0,~Section~17.4.
 
-\subsection{Realized depth counts (refines Section~5.3)}
+\subsection{Realized depth counts (refines F0,~Section~5.3)}\label{A1:subsec:counts}
 For the equal-depth quotient with count map $\mathrm{count}$ (\nolinkurl{DepthQuotient.count}):
-\begin{theorem}
+\begin{theorem}\label{A1:thm:counts}
 A count $n$ is realized if and only if $n=0$ or the alphabet is nonempty in the propositional sense \nolinkurl{Nonempty}~$A$ (no chosen letter is required). Consequently $\mathrm{count}$ is surjective onto $\N$ if and only if \nolinkurl{Nonempty}~$A$.
 \end{theorem}
 \decl{\nolinkurl{DepthQuotient.count_image_iff_zero_or_alphabet_nonempty}, \nolinkurl{DepthQuotient.count_surjective_iff_alphabet_nonempty}}{no axioms}
 
-\section{Availability}
+\section{Availability}\label{A1:sec:availability}
 {\raggedright The correspondence table for the 463 declarations (\nolinkurl{evidence/F0_DECLARATION_CORRESPONDENCE.tsv}), the file comparison (\nolinkurl{evidence/F0_SOURCE_FILES.tsv}) and the axiom-query logs (\nolinkurl{evidence/AXIOM_PROBE_F0_463.log}, \nolinkurl{evidence/AXIOM_PROBE_LATER_RESULTS.log}) accompany this addendum. The continued source tree itself is not yet public. Until a public, versioned copy is released and referenced here, the later results and the correspondence cannot be rebuilt by an external reader.\par}
 
 \begin{thebibliography}{9}

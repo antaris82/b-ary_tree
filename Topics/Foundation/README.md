@@ -10,6 +10,7 @@ The Task-06 mathematical theme paper and frozen Lean 4.28.0 source are stored **
 - [89 inline proof locations](paper/docs/scope_89.md) and [historical mathematical outline](docs/PAPER_OUTLINE_AND_SOURCE_MAP.md)
 - [Reviews and revisions](paper/reviews/), [validation evidence](paper/evidence/), [reproducibility helpers](paper/build/)
 - **[Frozen Task-06 Lean source tree](lean/)** with its original release files and scripts
+- **[Addendum F0-A1 (December 2026)](paper/addendum/README.md)**: the declaration correspondence with the continued Lean 4.35.0 tree, and later results. The manuscript and its numbering are unchanged.
 
 ## Formal reference state
 
